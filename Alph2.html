@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>CCTV Email Template Generator - Cleveland Security Cameras</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(180deg, #2E3B55 0%, #F4F7FA 100%);
+            font-family: 'Roboto', sans-serif;
+            color: #1A2A44;
+            padding: 2rem;
+            margin: 0;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 2rem;
+        }
+        h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #1A2A44;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .input-group label {
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: #1A2A44;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #E6ECEF;
+            border-radius: 0.5rem;
+            font-family: 'Roboto', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            border-color: #FF6F61;
+            outline: none;
+            box-shadow: 0 0 8px rgba(255, 111, 97, 0.3);
+        }
+        textarea {
+            height: 200px;
+            resize: vertical;
+        }
+        #preview {
+            background: #FFFFFF;
+            border: 2px solid #E6ECEF;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+            overflow: auto;
+            max-height: 400px;
+        }
+        .instructions {
+            background: #E6ECEF;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            color: #1A2A44;
+        }
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+        button {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #FF6F61 0%, #B30000 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 0.5rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 111, 97, 0.4);
+        }
+        button svg {
+            margin-right: 0.5rem;
+            fill: #FFFFFF;
+            width: 20px;
+            height: 20px;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 1rem; }
+            h1 { font-size: 1.75rem; }
+            button { padding: 0.5rem 1rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>CCTV Email Template Generator</h1>
+        <div class="instructions">
+            <strong>Instructions:</strong> Enter the recipient’s name, your name, and customize the email body. Preview the email, then copy the rendered email for Gmail or raw HTML for GMass. Test with <a href="https://www.mail-tester.com" class="text-[#FF6F61] hover:underline">mail-tester.com</a> to ensure low spam scores. Use SPF/DKIM/DMARC for your domain (<a href="https://postmaster.google.com" class="text-[#FF6F61] hover:underline">Google Postmaster Tools</a>).
+        </div>
+        <div class="input-group">
+            <label for="recipientName">Recipient's Name</label>
+            <input type="text" id="recipientName" placeholder="e.g., Sheraton Cleveland Airport" aria-label="Recipient's Name" oninput="updateEmail()">
+        </div>
+        <div class="input-group">
+            <label for="senderName">Your Name</label>
+            <input type="text" id="senderName" placeholder="e.g., John Doe" aria-label="Sender's Name" oninput="updateEmail()">
+        </div>
+        <div class="input-group">
+            <label for="emailBody">Email Body Text</label>
+            <textarea id="emailBody" placeholder="Enter your message here" aria-label="Email Body Text" oninput="updateEmail()">Dear [RecipientName],
+
+At Cleveland Security Cameras LLC, we love protecting what matters most—your peace, your safety, your community. Our advanced CCTV systems (2–128 cameras) offer remote phone access, no monthly fees, and local recording for 7+ days. With free estimates, we’re here to design your perfect security solution, because we believe in a safer, happier tomorrow.
+
+Call us at (216) 333-8245 or visit clevelandsecuritycameras.com to start today.
+
+With care,
+[SenderName]</textarea>
+        </div>
+        <h2 class="text-xl font-bold text-[#1A2A44] mt-6">Preview</h2>
+        <div id="preview"></div>
+        <h2 class="text-xl font-bold text-[#1A2A44] mt-6">Raw HTML (for GMass/Developers)</h2>
+        <textarea id="emailOutput" readonly class="bg-[#E6ECEF] text-[#1A2A44] font-mono"></textarea>
+        <div class="button-container mt-4">
+            <button onclick="copyRenderedEmail()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                </svg>
+                Copy Rendered Email
+            </button>
+            <button onclick="copyToClipboard()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                </svg>
+                Copy Raw HTML
+            </button>
+            <button onclick="saveAsHtml()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M19 9h-4V3H9v6H5l7 7 7-7zm-7 9v-6m-2 8h4v-2h-4v2z"/>
+                </svg>
+                Save as HTML
+            </button>
+            <button onclick="testEmail()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+                Test Email
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const emailTemplate = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Secure Your World with Cleveland Security Cameras</title>
+    <style>
+        @media screen and (max-width: 600px) {
+            .container { padding: 15px !important; }
+            .cta-button { padding: 12px 24px !important; font-size: 16px !important; }
+        }
+    </style>
+</head>
+<body style="margin: 0; padding: 0; font-family: 'Roboto', sans-serif; background-color: #F4F7FA;">
+    <!-- Header -->
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background: linear-gradient(135deg, #1A2A44 0%, #2E3B55 100%);">
+        <tr>
+            <td align="center" style="padding: 40px 15px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" style="width: 200px; height: 100px;" role="img" aria-label="Camera Lens Logo">
+                    <defs>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FF6F61;stop-opacity:1"/>
+                            <stop offset="100%" style="stop-color:#1A2A44;stop-opacity:1"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="150" cy="75" r="60" style="fill: #FFFFFF; stroke: url(#logoGradient); stroke-width: 8; filter: url(#glow);"/>
+                    <circle cx="150" cy="75" r="40" style="fill: url(#logoGradient);"/>
+                    <circle cx="150" cy="75" r="20" style="fill: #1A2A44;"/>
+                    <path d="M140 65 L150 55 L160 65 Z" style="fill: #FFFFFF; opacity: 0.8;"/>
+                    <rect x="20" y="130" width="260" height="10" style="fill: #E6ECEF;"/>
+                </svg>
+                <div style="color: #FFFFFF; font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 700; margin-top: 20px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">Cleveland Security Cameras LLC</div>
+                <div style="color: #E6ECEF; font-size: 16px; font-weight: 400; opacity: 0.9;">Guarding Your Peace with Love</div>
+            </td>
+        </tr>
+    </table>
+    <!-- Main Content -->
+    <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+            <td align="center" style="padding: 40px 15px;">
+                <table width="600" cellpadding="0" cellspacing="0" border="0" style="background: #FFFFFF; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
+                    <tr>
+                        <td style="padding: 30px; text-align: left; font-size: 16px; line-height: 1.6; color: #1A2A44;">
+                            <p style="font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 700; color: #1A2A44; margin-bottom: 20px;">Dear [RecipientName],</p>
+                            <p>[EmailBody]</p>
+                            <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin: 20px 0;">
+                                <tr>
+                                    <td style="padding: 8px 0;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: #FF6F61; vertical-align: middle; margin-right: 8px;" role="img" aria-label="Camera Icon">
+                                            <path d="M12 2C9.24 2 7 4.24 7 7v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V11c0-1.1-.9-2-2-2h-1V7c0-2.76-2.24-5-5-5zm0 2c1.65 0 3 1.35 3 3v2H9V7c0-1.65 1.35-3 3-3zm6 7v10H6V11h12z"/>
+                                        </svg>
+                                        <span style="font-weight: 500;">Crystal-Clear 4K:</span> Monitor every corner.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px 0;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: #FF6F61; vertical-align: middle; margin-right: 8px;" role="img" aria-label="Shield Icon">
+                                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 2.18L19.36 7H4.64L12 3.18zM12 20c-3.76-1.1-6.85-5.09-6.85-9.82V7.82L12 5.36l6.85 2.46v2.36c0 4.73-3.09 8.72-6.85 9.82z"/>
+                                        </svg>
+                                        <span style="font-weight: 500;">Trusted Protection:</span> No fees, no contracts.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td style="padding: 8px 0;">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="width: 24px; height: 24px; fill: #FF6F61; vertical-align: middle; margin-right: 8px;" role="img" aria-label="Heart Icon">
+                                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                        </svg>
+                                        <span style="font-weight: 500;">Community Care:</span> We’re here for you.
+                                    </td>
+                                </tr>
+                            </table>
+                            <p style="font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 500;">With love for your safety,<br>[SenderName]<br>Cleveland Security Cameras LLC<br>(216) 333-8245 | <a href="mailto:Contact@clevelandsecuritycameras.com" style="color: #FF6F61; text-decoration: none;">Contact@clevelandsecuritycameras.com</a></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 30px; text-align: center;">
+                            <table cellspacing="0" cellpadding="0" style="margin: auto;">
+                                <tr>
+                                    <td class="cta-button" style="background: linear-gradient(135deg, #FF6F61 0%, #B30000 100%); padding: 16px 32px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); transition: transform 0.2s;">
+                                        <a href="https://clevelandsecuritycameras.com" target="_blank" style="color: #FFFFFF; text-decoration: none; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 18px;">Get Your Free Quote Now</a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+    <!-- Footer -->
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background: linear-gradient(135deg, #1A2A44 0%, #2E3B55 100%);">
+        <tr>
+            <td align="center" style="padding: 30px; color: #E6ECEF; font-size: 14px;">
+                <p style="margin: 5px 0;">&copy; 2025 Cleveland Security Cameras LLC. All rights reserved.</p>
+                <p style="margin: 5px 0;">
+                    <a href="tel:2163338245" style="color: #FF6F61; text-decoration: none;">(216) 333-8245</a> | 
+                    <a href="mailto:Contact@clevelandsecuritycameras.com" style="color: #FF6F61; text-decoration: none;">Contact@clevelandsecuritycameras.com</a> | 
+                    <a href="https://clevelandsecuritycameras.com" style="color: #FF6F61; text-decoration: none;">clevelandsecuritycameras.com</a>
+                </p>
+                <p style="margin: 5px 0;"><a href="https://clevelandsecuritycameras.com/unsubscribe" style="color: #FF6F61; text-decoration: none;">Unsubscribe</a></p>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
+`;
+
+        function updateEmail() {
+            const recipientName = document.getElementById('recipientName').value || '[RecipientName]';
+            const senderName = document.getElementById('senderName').value || '[SenderName]';
+            const emailBody = document.getElementById('emailBody').value || '[EmailBody]';
+            const preview = document.getElementById('preview');
+            const output = document.getElementById('emailOutput');
+            
+            let updatedEmail = emailTemplate.replace(/\[RecipientName\]/g, recipientName);
+            updatedEmail = updatedEmail.replace(/\[SenderName\]/g, senderName);
+            updatedEmail = updatedEmail.replace(/\[EmailBody\]/g, emailBody.replace(/\n/g, '<br>'));
+            
+            preview.innerHTML = updatedEmail;
+            output.value = updatedEmail;
+        }
+
+        function copyToClipboard() {
+            const output = document.getElementById('emailOutput');
+            output.select();
+            document.execCommand('copy');
+            alert('Raw HTML copied to clipboard! Paste into GMass or developer tools.');
+        }
+
+        function copyRenderedEmail() {
+            const preview = document.getElementById('preview');
+            const range = document.createRange();
+            range.selectNodeContents(preview);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                alert('Rendered email copied! Paste into Gmail\'s compose window.');
+            } catch (err) {
+                alert('Copy failed. Select the preview manually and copy.');
+            }
+            selection.removeAllRanges();
+        }
+
+        function saveAsHtml() {
+            const recipientName = document.getElementById('recipientName').value || '[RecipientName]';
+            const senderName = document.getElementById('senderName').value || '[SenderName]';
+            const emailBody = document.getElementById('emailBody').value || '[EmailBody]';
+            let updatedEmail = emailTemplate.replace(/\[RecipientName\]/g, recipientName);
+            updatedEmail = updatedEmail.replace(/\[SenderName\]/g, senderName);
+            updatedEmail = updatedEmail.replace(/\[EmailBody\]/g, emailBody.replace(/\n/g, '<br>'));
+            
+            const blob = new Blob([updatedEmail], { type: 'text/html' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            const fileName = recipientName !== '[RecipientName]' ? `email_to_${recipientName.replace(/\s+/g, '_')}.html` : 'email_content.html';
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+            alert('Email saved as HTML file!');
+        }
+
+        async function testEmail() {
+            const recipientName = document.getElementById('recipientName').value || 'Test Recipient';
+            const senderName = document.getElementById('senderName').value || 'Cleveland Security Cameras';
+            const emailBody = document.getElementById('emailBody').value || '[EmailBody]';
+            let updatedEmail = emailTemplate.replace(/\[RecipientName\]/g, recipientName);
+            updatedEmail = updatedEmail.replace(/\[SenderName\]/g, senderName);
+            updatedEmail = updatedEmail.replace(/\[EmailBody\]/g, emailBody.replace(/\n/g, '<br>'));
+            
+            alert('Test email simulation initiated. Check your email client or use a temporary email service like temp-mail.org to verify rendering.');
+        }
+
+        // Initialize on page load
+        updateEmail();
+    </script>
+</body>
+</html>

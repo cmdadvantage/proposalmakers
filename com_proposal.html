@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProposeMaster Suite - Professional Proposal Creator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a3c6e;
+            --accent-color: #d4a017;
+            --divider-color: #8b0000;
+            --background-gradient: linear-gradient(135deg, #f5f7fa, #e8ecef);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: var(--background-gradient);
+            color: #2c3e50;
+            line-height: 1.6;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: auto;
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-section, .proposal-section {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .form-section {
+            flex: 1;
+            background: linear-gradient(135deg, #ffffff, #f8fafc);
+        }
+
+        .proposal-section {
+            flex: 2;
+            position: relative;
+            background: url('https://via.placeholder.com/1600x1200?text=Watermark+Logo') center center / 50% no-repeat;
+            background-opacity: 0.1;
+        }
+
+        .proposal-section::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 5px;
+            background: var(--divider-color);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            font-size: 2.8em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        h2 {
+            font-size: 2em;
+            font-weight: 600;
+        }
+
+        h3 {
+            font-size: 1.6em;
+            font-weight: 600;
+            border-left: 4px solid var(--divider-color);
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+
+        .form-section label {
+            display: block;
+            margin: 15px 0 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-section input, .form-section textarea, .form-section select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            background-color: #f9f9f9;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-section input:focus, .form-section textarea:focus, .form-section select:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 8px rgba(212,160,23,0.3);
+            outline: none;
+        }
+
+        .form-section input:invalid[required], .form-section textarea:invalid[required] {
+            border-color: var(--divider-color);
+        }
+
+        .form-section textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .form-section button {
+            background: linear-gradient(90deg, var(--primary-color), #2554a0);
+            color: #fff;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .form-section button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .header {
+            text-align: left;
+            background: #fff;
+            padding: 25px;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--divider-color);
+            border-radius: 0 0 8px 8px;
+            position: relative;
+        }
+
+        .header p {
+            margin: 8px 0;
+            font-size: 1.1em;
+            color: #2c3e50;
+        }
+
+        .header a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .header a:hover {
+            color: var(--accent-color);
+        }
+
+        .hero-section {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .hero-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(26,60,110,0.7), rgba(37,84,160,0.7));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero-overlay h1 {
+            color: #fff;
+            font-size: 3.5em;
+            font-weight: 800;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .content {
+            padding: 30px;
+            border-top: 3px solid var(--divider-color);
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+        }
+
+        .section-divider {
+            border-top: 2px solid var(--divider-color);
+            margin: 25px 0;
+        }
+
+        .client-details-table, .acceptance-table, .financial-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #f9f9f9;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .client-details-table th, .client-details-table td,
+        .acceptance-table th, .acceptance-table td,
+        .financial-table th, .financial-table td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .client-details-table th, .acceptance-table th, .financial-table th {
+            background: var(--primary-color);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .client-details-table td, .acceptance-table td, .financial-table td {
+            background: #fff;
+        }
+
+        .client-details-table tr:nth-child(even),
+        .acceptance-table tr:nth-child(even),
+        .financial-table tr:nth-child(even) {
+            background: #f5f7fa;
+        }
+
+        .additional-images {
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .additional-images img {
+            max-width: 100%;
+            height: auto;
+            border: 2px solid var(--accent-color);
+            border-radius: 8px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .additional-images img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+        }
+
+        .additional-images p {
+            text-align: center;
+            font-style: italic;
+            color: #2c3e50;
+            margin: 5px 0 0;
+        }
+
+        .chart-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .chart-container canvas {
+            max-width: 100%;
+            height: 200px;
+        }
+
+        .icon {
+            margin-right: 10px;
+            color: var(--accent-color);
+            font-size: 1.2em;
+        }
+
+        .cta-banner {
+            background: linear-gradient(90deg, var(--divider-color), var(--accent-color));
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-top: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            page-break-inside: avoid;
+        }
+
+        .cta-banner h3 {
+            margin: 0;
+            font-size: 1.6em;
+            border-left: none;
+            padding-left: 0;
+        }
+
+        button.save-pdf, button.share-pdf {
+            background: linear-gradient(90deg, var(--primary-color), #2554a0);
+            color: #fff;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 600;
+            margin: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        button.save-pdf:hover, button.share-pdf:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media print {
+            body {
+                margin: 0;
+                background: #fff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .form-section, button.save-pdf, button.share-pdf {
+                display: none;
+            }
+            .proposal-section {
+                box-shadow: none;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                background: none;
+            }
+            .proposal-section::before {
+                display: none;
+            }
+            .hero-section {
+                width: 8.5in;
+                height: 2in;
+                margin: 0;
+                padding: 0;
+                position: relative;
+                page-break-after: always;
+            }
+            .hero-section img {
+                width: 8.5in;
+                height: 2in;
+                object-fit: cover;
+                object-position: center;
+                position: absolute;
+                top: 0;
+                left: 0;
+                margin: 0;
+                padding: 0;
+                display: block;
+            }
+            .hero-overlay {
+                width: 8.5in;
+                height: 2in;
+            }
+            .hero-overlay h1 {
+                font-size: 2em;
+            }
+            .additional-images {
+                grid-template-columns: 1fr;
+            }
+            .additional-images img {
+                max-width: 8in;
+                height: auto;
+                margin: 0.25in 0;
+                page-break-inside: avoid;
+            }
+            .content {
+                border-top: 3px solid var(--divider-color);
+                padding: 0.5in;
+                page-break-inside: avoid;
+            }
+            .section-divider {
+                margin: 0.5in 0;
+            }
+            .cta-banner, .client-details-table, .acceptance-table, .financial-table {
+                page-break-inside: avoid;
+            }
+            .chart-container {
+                display: none;
+            }
+            @page {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Input Form -->
+        <div class="form-section fade-in">
+            <h2><i class="fas fa-cog icon"></i>Create Your Proposal</h2>
+            <form id="proposalForm">
+                <!-- Company Branding -->
+                <h3><i class="fas fa-building icon"></i>Company Details</h3>
+                <label for="companyName">Company Name:<span style="color: var(--divider-color);">*</span></label>
+                <input type="text" id="companyName" placeholder="Enter your company name" required>
+                <label for="companyAddress">Address:</label>
+                <input type="text" id="companyAddress" placeholder="Enter company address">
+                <label for="companyPhone">Phone:</label>
+                <input type="tel" id="companyPhone" placeholder="Enter company phone">
+                <label for="companyEmail">Email:</label>
+                <input type="email" id="companyEmail" placeholder="Enter company email">
+                <label for="companyWebsite">Website:</label>
+                <input type="url" id="companyWebsite" placeholder="Enter company website">
+                <label for="companyLogo">Company Logo (Optional):</label>
+                <input type="file" id="companyLogo" accept="image/*">
+                <label for="primaryColor">Primary Color:</label>
+                <input type="color" id="primaryColor" value="#1a3c6e">
+                <label for="accentColor">Accent Color:</label>
+                <input type="color" id="accentColor" value="#d4a017">
+
+                <!-- Header Image -->
+                <h3><i class="fas fa-image icon"></i>Header Image</h3>
+                <label for="headerImage">Upload Header Image (2550x600, Optional):</label>
+                <input type="file" id="headerImage" accept="image/jpeg,image/png,image/gif">
+
+                <!-- Template Style -->
+                <h3><i class="fas fa-paint-brush icon"></i>Template Style</h3>
+                <label for="templateStyle">Select Template:</label>
+                <select id="templateStyle">
+                    <option value="professional">Professional</option>
+                    <option value="modern">Modern</option>
+                    <option value="classic">Classic</option>
+                </select>
+
+                <!-- Prepared By -->
+                <h3><i class="fas fa-user-tie icon"></i>Prepared By</h3>
+                <label for="preparedByName">Name:<span style="color: var(--divider-color);">*</span></label>
+                <input type="text" id="preparedByName" placeholder="Enter your name" required>
+                <label for="preparedByTitle">Title:</label>
+                <input type="text" id="preparedByTitle" placeholder="e.g., Project Manager">
+
+                <!-- Client Details -->
+                <h3><i class="fas fa-user icon"></i>Client Details</h3>
+                <label for="clientName">Client Name/Organization:<span style="color: var(--divider-color);">*</span></label>
+                <input type="text" id="clientName" placeholder="Enter client name or organization" required>
+                <label for="contactPerson">Contact Person:</label>
+                <input type="text" id="contactPerson" placeholder="Enter contact person">
+                <label for="clientEmail">Email:</label>
+                <input type="email" id="clientEmail" placeholder="Enter client email">
+                <label for="clientPhone">Phone:</label>
+                <input type="tel" id="clientPhone" placeholder="Enter client phone">
+                <label for="projectName">Project Name:<span style="color: var(--divider-color);">*</span></label>
+                <input type="text" id="projectName" placeholder="Enter project name" required>
+                <label for="proposalDate">Proposal Date:<span style="color: var(--divider-color);">*</span></label>
+                <input type="date" id="proposalDate" required>
+                <label for="validUntil">Valid Until:</label>
+                <input type="date" id="validUntil">
+
+                <!-- Project Details -->
+                <h3><i class="fas fa-tasks icon"></i>Project Details</h3>
+                <label for="projectOverview">Project Overview:<span style="color: var(--divider-color);">*</span></label>
+                <textarea id="projectOverview" placeholder="Describe the project overview" required></textarea>
+                <label for="projectGoals">Project Goals:</label>
+                <textarea id="projectGoals" placeholder="List project goals (e.g., Improve efficiency, Deliver solution)"></textarea>
+                <label for="specifications">Specifications:</label>
+                <textarea id="specifications" placeholder="List specifications (e.g., hardware, software, materials)"></textarea>
+                <label for="methodology">Methodology:</label>
+                <textarea id="methodology" placeholder="Describe methodology or approach"></textarea>
+                <label for="duration">Duration:</label>
+                <input type="text" id="duration" placeholder="e.g., 5-10 business days">
+
+                <!-- Financial Details -->
+                <h3><i class="fas fa-dollar-sign icon"></i>Financial Details</h3>
+                <label for="items">Items/Services (One per line, e.g., Hardware: 5000):</label>
+                <textarea id="items" placeholder="Hardware: 5000\nInstallation: 3000"></textarea>
+                <label for="taxRate">Tax Rate (%):</label>
+                <input type="number" id="taxRate" placeholder="e.g., 8" min="0" step="0.1">
+                <label for="discount">Discount ($):</label>
+                <input type="number" id="discount" placeholder="e.g., 500" min="0">
+                <label for="initialPayment">Initial Payment ($):</label>
+                <input type="number" id="initialPayment" placeholder="e.g., 2000" min="0">
+
+                <!-- Extra Notes -->
+                <h3><i class="fas fa-sticky-note icon"></i>Extra Notes</h3>
+                <label for="extraNotes">Additional Notes:</label>
+                <textarea id="extraNotes" placeholder="Enter any additional notes or terms"></textarea>
+
+                <!-- Additional Images -->
+                <h3><i class="fas fa-images icon"></i>Additional Images</h3>
+                <label for="additionalImages">Upload Images (Optional, Max 5):</label>
+                <input type="file" id="additionalImages" accept="image/jpeg,image/png,image/gif" multiple>
+
+                <button type="submit"><i class="fas fa-file-alt icon"></i>Generate Proposal</button>
+            </form>
+            <p><a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">Watch Tutorial</a> | <a href="#user-guide">View User Guide</a></p>
+        </div>
+
+        <!-- Proposal Preview -->
+        <div class="proposal-section fade-in" id="proposalPreview">
+            <div class="hero-section">
+                <img id="previewLogo" src="https://via.placeholder.com/2550x600?text=Your+Proposal" alt="Header Image">
+                <div class="hero-overlay">
+                    <h1 id="previewTitle">Business Proposal</h1>
+                </div>
+            </div>
+            <div class="content">
+                <div class="header">
+                    <img id="companyLogoPreview" src="" alt="Company Logo" style="max-width: 150px; display: none; margin-bottom: 10px;">
+                    <h2 id="previewCompanyName">[Company Name]</h2>
+                    <p id="previewCompanyAddress">[Company Address]</p>
+                    <p id="previewCompanyPhone">[Company Phone]</p>
+                    <p>Website: <a id="previewCompanyWebsite" href="#">[Company Website]</a></p>
+                    <p>Email: <a id="previewCompanyEmail" href="#">[Company Email]</a></p>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3><i class="fas fa-user-tie icon"></i> Prepared for:</h3>
+                <table class="client-details-table">
+                    <tr><th>Field</th><th>Details</th></tr>
+                    <tr><td>Client</td><td><span id="previewClientName">[Client Name/Organization]</span></td></tr>
+                    <tr><td>Contact Person</td><td><span id="previewContactPerson">[Contact Person]</span></td></tr>
+                    <tr><td>Email</td><td><span id="previewClientEmail">[Client Email]</span></td></tr>
+                    <tr><td>Phone</td><td><span id="previewClientPhone">[Client Phone]</span></td></tr>
+                    <tr><td>Project</td><td><span id="previewProjectName">[Project Name]</span></td></tr>
+                    <tr><td>Proposal Date</td><td><span id="previewProposalDate">[Proposal Date]</span></td></tr>
+                    <tr><td>Valid Until</td><td><span id="previewValidUntil">[Valid Until]</span></td></tr>
+                </table>
+
+                <div class="section-divider"></div>
+
+                <h3><i class="fas fa-bullseye icon"></i> Overview</h3>
+                <p id="previewProjectOverview">[Project Overview]</p>
+
+                <div class="section-divider"></div>
+
+                <h3><i class="fas fa-tasks icon"></i> Project Goals</h3>
+                <p id="previewProjectGoals">[Project Goals]</p>
+
+                <div class="section-divider"></div>
+
+                <h3><i class="fas fa-cogs icon"></i> Specifications</h3>
+                <p id="previewSpecifications">[Specifications]</p>
+                <h4>Methodology</h4>
+                <p id="previewMethodology">[Methodology]</p>
+
+                <div class="section-divider"></div>
+
+                <h3><i class="fas fa-clock icon"></i> Duration</h3>
+                <p>Estimated completion: <span id="previewDuration">[Duration]</span></p>
+
+                <div class="section-divider"></div>
+
+                <h3><i class="fas fa-dollar-sign icon"></i> Financial Details</h3>
+                <table class="financial-table">
+                    <tr><th>Description</th><th>Cost</th></tr>
+                    <tbody id="previewItems"></tbody>
+                    <tr><td>Subtotal</td><td>$<span id="previewSubtotal">0.00</span></td></tr>
+                    <tr><td>Tax (<span id="previewTaxRate">0</span>%)</td><td>$<span id="previewTax">0.00</span></td></tr>
+                    <tr><td>Discount</td><td>-$<span id="previewDiscount">0.00</span></td></tr>
+                    <tr><td><strong>Total</strong></td><td>$<span id="previewTotal">0.00</span></td></tr>
+                    <tr><td>Initial Payment</td><td>$<span id="previewInitialPayment">0.00</span></td></tr>
+                    <tr><td><strong>Due on Completion</strong></td><td>$<span id="previewDueOnCompletion">0.00</span></td></tr>
+                </table>
+                <div class="chart-container">
+                    <canvas id="costChart"></canvas>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3><i class="fas fa-info-circle icon"></i> Terms & Notes</h3>
+                <p><strong>Payment Terms:</strong> Payments due upon completion. Accepted methods: Check/Cash (0% fees), Bank Transfer/Zelle (0% fees), Credit Card (3% fees via Square, Stripe, or PayPal).</p>
+                <p><strong>Additional Notes:</strong> <span id="previewExtraNotes">[Additional Notes]</span></p>
+
+                <div class="section-divider"></div>
+
+                <h3><i class="fas fa-signature icon"></i> Acceptance</h3>
+                <table class="acceptance-table">
+                    <tr><th>Party</th><th>Details</th></tr>
+                    <tr><td>Client Name</td><td><span id="previewClientName2">[Client Name]</span></td></tr>
+                    <tr><td>E-Signature</td><td><img id="clientSignature" src="https://via.placeholder.com/200x50?text=E-Signature" alt="E-Signature" style="max-width: 200px; display: none;"></td></tr>
+                    <tr><td>Date</td><td>______________________________</td></tr>
+                    <tr><td>Prepared by</td><td><span id="previewPreparedByName">[Your Name]</span></td></tr>
+                    <tr><td>Title</td><td><span id="previewPreparedByTitle">[Your Title]</span></td></tr>
+                    <tr><td>E-Signature</td><td><img id="preparedBySignature" src="https://via.placeholder.com/200x50?text=E-Signature" alt="E-Signature" style="max-width: 200px; display: none;"></td></tr>
+                    <tr><td>Date</td><td>______________________________</td></tr>
+                </table>
+
+                <div class="section-divider"></div>
+
+                <div class="cta-banner">
+                    <h3><i class="fas fa-thumbs-up icon"></i> Ready to Get Started?</h3>
+                    <p>Contact us at <a id="previewCompanyEmail2" href="#">[Company Email]</a> or <span id="previewCompanyPhone2">[Company Phone]</span> to proceed!</p>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <h3><i class="fas fa-images icon"></i> Additional Images</h3>
+                <div class="additional-images" id="additionalImagesPreview"></div>
+            </div>
+        </div>
+
+        <button class="save-pdf" onclick="saveAsPDF()"><i class="fas fa-file-pdf icon"></i> Save as PDF</button>
+        <button class="share-pdf" onclick="sharePDF()"><i class="fas fa-share-alt icon"></i> Share PDF</button>
+    </div>
+
+    <!-- User Guide -->
+    <div class="form-section fade-in" style="margin-top: 20px;">
+        <h2><i class="fas fa-book icon"></i>User Guide</h2>
+        <p>Welcome to <strong>ProposeMaster Suite</strong>, the ultimate proposal creator for any business!</p>
+        <ul>
+            <li><strong>Company Details</strong>: Enter your company name, address, contact info, and logo. Customize colors for branding.</li>
+            <li><strong>Header Image</strong>: Upload a 2550x600 image (JPEG/PNG/GIF) for a professional cover.</li>
+            <li><strong>Template Style</strong>: Choose from Professional, Modern, or Classic styles.</li>
+            <li><strong>Client & Project Details</strong>: Fill in client info, project overview, goals, and specifications.</li>
+            <li><strong>Financials</strong>: List items/services, tax rate, and discount. The tool calculates totals automatically.</li>
+            <li><strong>Images</strong>: Add up to 5 images to showcase your work.</li>
+            <li><strong>Save/Share</strong>: Click "Save as PDF" to download or "Share PDF" for a shareable link.</li>
+            <li><strong>Email Templates</strong>: Included in your purchase, find 5 responsive HTML email templates in the package.</li>
+        </ul>
+        <p>Watch our <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">tutorial video</a> for a step-by-step guide!</p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Load saved data
+        window.onload = () => {
+            const savedData = JSON.parse(localStorage.getItem('proposalData') || '{}');
+            document.getElementById('companyName').value = savedData.companyName || '';
+            document.getElementById('companyAddress').value = savedData.companyAddress || '';
+            document.getElementById('companyPhone').value = savedData.companyPhone || '';
+            document.getElementById('companyEmail').value = savedData.companyEmail || '';
+            document.getElementById('companyWebsite').value = savedData.companyWebsite || '';
+            document.getElementById('primaryColor').value = savedData.primaryColor || '#1a3c6e';
+            document.getElementById('accentColor').value = savedData.accentColor || '#d4a017';
+            document.getElementById('preparedByName').value = savedData.preparedByName || '';
+            document.getElementById('preparedByTitle').value = savedData.preparedByTitle || '';
+            document.getElementById('clientName').value = savedData.clientName || '';
+            document.getElementById('contactPerson').value = savedData.contactPerson || '';
+            document.getElementById('clientEmail').value = savedData.clientEmail || '';
+            document.getElementById('clientPhone').value = savedData.clientPhone || '';
+            document.getElementById('projectName').value = savedData.projectName || '';
+            document.getElementById('proposalDate').value = savedData.proposalDate || '';
+            document.getElementById('validUntil').value = savedData.validUntil || '';
+            document.getElementById('projectOverview').value = savedData.projectOverview || '';
+            document.getElementById('projectGoals').value = savedData.projectGoals || '';
+            document.getElementById('specifications').value = savedData.specifications || '';
+            document.getElementById('methodology').value = savedData.methodology || '';
+            document.getElementById('duration').value = savedData.duration || '';
+            document.getElementById('items').value = savedData.items || '';
+            document.getElementById('taxRate').value = savedData.taxRate || '';
+            document.getElementById('discount').value = savedData.discount || '';
+            document.getElementById('initialPayment').value = savedData.initialPayment || '';
+            document.getElementById('extraNotes').value = savedData.extraNotes || '';
+            updateColors();
+        };
+
+        // Save form data
+        document.getElementById('proposalForm').addEventListener('input', () => {
+            const data = {
+                companyName: document.getElementById('companyName').value,
+                companyAddress: document.getElementById('companyAddress').value,
+                companyPhone: document.getElementById('companyPhone').value,
+                companyEmail: document.getElementById('companyEmail').value,
+                companyWebsite: document.getElementById('companyWebsite').value,
+                primaryColor: document.getElementById('primaryColor').value,
+                accentColor: document.getElementById('accentColor').value,
+                preparedByName: document.getElementById('preparedByName').value,
+                preparedByTitle: document.getElementById('preparedByTitle').value,
+                clientName: document.getElementById('clientName').value,
+                contactPerson: document.getElementById('contactPerson').value,
+                clientEmail: document.getElementById('clientEmail').value,
+                clientPhone: document.getElementById('clientPhone').value,
+                projectName: document.getElementById('projectName').value,
+                proposalDate: document.getElementById('proposalDate').value,
+                validUntil: document.getElementById('validUntil').value,
+                projectOverview: document.getElementById('projectOverview').value,
+                projectGoals: document.getElementById('projectGoals').value,
+                specifications: document.getElementById('specifications').value,
+                methodology: document.getElementById('methodology').value,
+                duration: document.getElementById('duration').value,
+                items: document.getElementById('items').value,
+                taxRate: document.getElementById('taxRate').value,
+                discount: document.getElementById('discount').value,
+                initialPayment: document.getElementById('initialPayment').value,
+                extraNotes: document.getElementById('extraNotes').value
+            };
+            localStorage.setItem('proposalData', JSON.stringify(data));
+        });
+
+        // Update colors dynamically
+        function updateColors() {
+            const primaryColor = document.getElementById('primaryColor').value;
+            const accentColor = document.getElementById('accentColor').value;
+            document.documentElement.style.setProperty('--primary-color', primaryColor);
+            document.documentElement.style.setProperty('--accent-color', accentColor);
+        }
+
+        document.getElementById('primaryColor').addEventListener('change', updateColors);
+        document.getElementById('accentColor').addEventListener('change', updateColors);
+
+        // Save as PDF
+        function saveAsPDF() {
+            try {
+                window.print();
+                setTimeout(() => {
+                    alert(
+                        'To save the PDF:\n' +
+                        '1. Select "Save as PDF" or "Print to PDF".\n' +
+                        '2. Set Margins to "None".\n' +
+                        '3. Check "Background graphics" (in "More settings").\n' +
+                        '4. Save as "Proposal_[ClientName].pdf".\n' +
+                        'Use Chrome for best results. Press Ctrl+P (Windows) or Cmd+P (Mac) if needed.'
+                    );
+                }, 500);
+            } catch (error) {
+                console.error('Error triggering print dialog:', error);
+                alert(
+                    'Failed to open print dialog. Ensure JavaScript is enabled.\n' +
+                    'Press Ctrl+P (Windows) or Cmd+P (Mac), select "Save as PDF", set Margins to "None", check "Background graphics", and save.'
+                );
+            }
+        }
+
+        // Share PDF (Mock)
+        function sharePDF() {
+            alert(
+                'Shareable link generated (mock): https://proposemaster.com/share/[proposal_id]\n' +
+                'In a full deployment, this link would allow clients to view the PDF online.\n' +
+                'Analytics tracking enabled (mock pixel). Download the PDF to share manually.'
+            );
+        }
+
+        // Form submission
+        document.getElementById('proposalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validate required fields
+            const requiredFields = ['companyName', 'preparedByName', 'clientName', 'projectName', 'proposalDate', 'projectOverview'];
+            let valid = true;
+            requiredFields.forEach(id => {
+                const field = document.getElementById(id);
+                if (!field.value) {
+                    field.style.borderColor = 'var(--divider-color)';
+                    valid = false;
+                } else {
+                    field.style.borderColor = '#ccc';
+                }
+            });
+            if (!valid) {
+                alert('Please fill in all required fields (marked with *).');
+                return;
+            }
+
+            // Get form values
+            const companyName = document.getElementById('companyName').value;
+            const companyAddress = document.getElementById('companyAddress').value || '[Company Address]';
+            const companyPhone = document.getElementById('companyPhone').value || '[Company Phone]';
+            const companyEmail = document.getElementById('companyEmail').value || '[Company Email]';
+            const companyWebsite = document.getElementById('companyWebsite').value || '#';
+            const templateStyle = document.getElementById('templateStyle').value;
+            const preparedByName = document.getElementById('preparedByName').value;
+            const preparedByTitle = document.getElementById('preparedByTitle').value || '[Your Title]';
+            const clientName = document.getElementById('clientName').value;
+            const contactPerson = document.getElementById('contactPerson').value || '[Contact Person]';
+            const clientEmail = document.getElementById('clientEmail').value || '[Client Email]';
+            const clientPhone = document.getElementById('clientPhone').value || '[Client Phone]';
+            const projectName = document.getElementById('projectName').value;
+            const proposalDate = document.getElementById('proposalDate').value;
+            const validUntil = document.getElementById('validUntil').value || '[Valid Until]';
+            const projectOverview = document.getElementById('projectOverview').value;
+            const projectGoals = document.getElementById('projectGoals').value || '[Project Goals]';
+            const specifications = document.getElementById('specifications').value || '[Specifications]';
+            const methodology = document.getElementById('methodology').value || '[Methodology]';
+            const duration = document.getElementById('duration').value || '[Duration]';
+            const items = document.getElementById('items').value || '';
+            const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
+            const discount = parseFloat(document.getElementById('discount').value) || 0;
+            const initialPayment = parseFloat(document.getElementById('initialPayment').value) || 0;
+            const extraNotes = document.getElementById('extraNotes').value || '[Additional Notes]';
+
+            // Calculate financials
+            let subtotal = 0;
+            const itemRows = items.split('\n').filter(line => line.trim()).map(line => {
+                const [name, cost] = line.split(':').map(s => s.trim());
+                const costNum = parseFloat(cost) || 0;
+                subtotal += costNum;
+                return { name, cost: costNum };
+            });
+            const tax = subtotal * (taxRate / 100);
+            const total = subtotal + tax - discount;
+            const dueOnCompletion = total - initialPayment;
+
+            // Update preview
+            document.getElementById('previewCompanyName').textContent = companyName;
+            document.getElementById('previewCompanyAddress').textContent = companyAddress;
+            document.getElementById('previewCompanyPhone').textContent = companyPhone;
+            document.getElementById('previewCompanyPhone2').textContent = companyPhone;
+            document.getElementById('previewCompanyEmail').href = `mailto:${companyEmail}`;
+            document.getElementById('previewCompanyEmail').textContent = companyEmail;
+            document.getElementById('previewCompanyEmail2').href = `mailto:${companyEmail}`;
+            document.getElementById('previewCompanyEmail2').textContent = companyEmail;
+            document.getElementById('previewCompanyWebsite').href = companyWebsite;
+            document.getElementById('previewCompanyWebsite').textContent = companyWebsite.replace(/^https?:\/\//, '');
+            document.getElementById('previewPreparedByName').textContent = preparedByName;
+            document.getElementById('previewPreparedByTitle').textContent = preparedByTitle;
+            document.getElementById('previewClientName').textContent = clientName;
+            document.getElementById('previewClientName2').textContent = clientName;
+            document.getElementById('previewContactPerson').textContent = contactPerson;
+            document.getElementById('previewClientEmail').textContent = clientEmail;
+            document.getElementById('previewClientPhone').textContent = clientPhone;
+            document.getElementById('previewProjectName').textContent = projectName;
+            document.getElementById('previewProposalDate').textContent = proposalDate;
+            document.getElementById('previewValidUntil').textContent = validUntil;
+            document.getElementById('previewProjectOverview').textContent = projectOverview;
+            document.getElementById('previewProjectGoals').innerHTML = projectGoals.replace(/\n/g, '<br>');
+            document.getElementById('previewSpecifications').innerHTML = specifications.replace(/\n/g, '<br>');
+            document.getElementById('previewMethodology').innerHTML = methodology.replace(/\n/g, '<br>');
+            document.getElementById('previewDuration').textContent = duration;
+            document.getElementById('previewItems').innerHTML = itemRows.map(item => `<tr><td>${item.name}</td><td>$${item.cost.toFixed(2)}</td></tr>`).join('');
+            document.getElementById('previewSubtotal').textContent = subtotal.toFixed(2);
+            document.getElementById('previewTaxRate').textContent = taxRate.toFixed(1);
+            document.getElementById('previewTax').textContent = tax.toFixed(2);
+            document.getElementById('previewDiscount').textContent = discount.toFixed(2);
+            document.getElementById('previewTotal').textContent = total.toFixed(2);
+            document.getElementById('previewInitialPayment').textContent = initialPayment.toFixed(2);
+            document.getElementById('previewDueOnCompletion').textContent = dueOnCompletion.toFixed(2);
+            document.getElementById('previewExtraNotes').textContent = extraNotes;
+
+            // Apply template style
+            const heroSection = document.querySelector('.hero-section');
+            const ctaBanner = document.querySelector('.cta-banner');
+            if (templateStyle === 'modern') {
+                heroSection.style.borderRadius = '20px';
+                ctaBanner.style.background = 'linear-gradient(90deg, #2e7d32, #4caf50)';
+            } else if (templateStyle === 'classic') {
+                heroSection.style.borderRadius = '0';
+                ctaBanner.style.background = 'linear-gradient(90deg, #37474f, #607d8b)';
+            } else {
+                heroSection.style.borderRadius = '12px';
+                ctaBanner.style.background = 'linear-gradient(90deg, var(--divider-color), var(--accent-color))';
+            }
+
+            // Handle company logo
+            const companyLogoInput = document.getElementById('companyLogo');
+            const companyLogoPreview = document.getElementById('companyLogoPreview');
+            if (companyLogoInput.files && companyLogoInput.files[0]) {
+                const file = companyLogoInput.files[0];
+                const validImageTypes = ['image/jpeg', 'image/png', 'image/gif'];
+                if (validImageTypes.includes(file.type)) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        companyLogoPreview.src = e.target.result;
+                        companyLogoPreview.style.display = 'block';
+                        console.log('Company logo loaded:', file.name);
+                    };
+                    reader.onerror = function(e) {
+                        console.error('Error loading company logo:', e);
+                        alert('Failed to load company logo. Please use JPEG, PNG, or GIF.');
+                        companyLogoPreview.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    alert('Please upload a valid logo (JPEG, PNG, GIF).');
+                    companyLogoPreview.style.display = 'none';
+                }
+            } else {
+                companyLogoPreview.style.display = 'none';
+            }
+
+            // Handle header image
+            const headerImageInput = document.getElementById('headerImage');
+            const previewLogo = document.getElementById('previewLogo');
+            if (headerImageInput.files && headerImageInput.files[0]) {
+                const file = headerImageInput.files[0];
+                const validImageTypes = ['image/jpeg', 'image/png', 'image/gif'];
+                if (validImageTypes.includes(file.type)) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewLogo.src = e.target.result;
+                        previewLogo.style.display = 'block';
+                        console.log('Header image loaded:', file.name);
+                    };
+                    reader.onerror = function(e) {
+                        console.error('Error loading header image:', e);
+                        alert('Failed to load header image. Please use JPEG, PNG, or GIF.');
+                        previewLogo.src = 'https://via.placeholder.com/2550x600?text=Your+Proposal';
+                        previewLogo.style.display = 'block';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    alert('Please upload a valid header image (JPEG, PNG, GIF).');
+                    previewLogo.src = 'https://via.placeholder.com/2550x600?text=Your+Proposal';
+                    previewLogo.style.display = 'block';
+                }
+            } else {
+                previewLogo.src = 'https://via.placeholder.com/2550x600?text=Your+Proposal';
+                previewLogo.style.display = 'block';
+            }
+
+            // Handle additional images
+            const additionalImagesInput = document.getElementById('additionalImages');
+            const additionalImagesPreview = document.getElementById('additionalImagesPreview');
+            additionalImagesPreview.innerHTML = '';
+            if (additionalImagesInput.files && additionalImagesInput.files.length > 0) {
+                const files = Array.from(additionalImagesInput.files).slice(0, 5);
+                files.forEach((file, index) => {
+                    const validImageTypes = ['image/jpeg', 'image/png', 'image/gif'];
+                    if (validImageTypes.includes(file.type)) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            const imgContainer = document.createElement('div');
+                            imgContainer.className = 'image-container';
+                            const img = document.createElement('img');
+                            img.src = e.target.result;
+                            const caption = document.createElement('p');
+                            caption.textContent = `Image ${index + 1}`;
+                            imgContainer.appendChild(img);
+                            imgContainer.appendChild(caption);
+                            additionalImagesPreview.appendChild(imgContainer);
+                            console.log(`Additional image ${index + 1} loaded:`, file.name);
+                        };
+                        reader.onerror = function(e) {
+                            console.error(`Error loading additional image ${index + 1}:`, e);
+                            alert(`Failed to load image ${index + 1}. Please use JPEG, PNG, or GIF.`);
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        alert(`Image ${index + 1} is not a valid format (JPEG, PNG, GIF).`);
+                    }
+                });
+            } else {
+                const placeholder = document.createElement('p');
+                placeholder.textContent = 'No additional images provided.';
+                additionalImagesPreview.appendChild(placeholder);
+            }
+
+            // Render cost chart
+            const ctx = document.getElementById('costChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: itemRows.map(item => item.name).concat(['Tax', 'Discount']),
+                    datasets: [{
+                        data: itemRows.map(item => item.cost).concat([tax, -discount]),
+                        backgroundColor: [ '#1a3c6e', '#2554a0', '#d4a017', '#8b0000', '#4caf50' ],
+                        borderColor: '#fff',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: { display: true, text: 'Cost Breakdown', font: { size: 16 } }
+                    }
+                }
+            });
+
+            // Add tracking pixel (mock)
+            const img = document.createElement('img');
+            img.src = 'https://proposemaster.com/track?proposal_id=mock123';
+            img.style.display = 'none';
+            document.body.appendChild(img);
+        });
+    </script>
+</body>
+</html>
